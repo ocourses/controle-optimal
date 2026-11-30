@@ -24,9 +24,10 @@ travaux pratiques (TP), toutes de 1 h 45. Les CTD et les TP suivent chacun
 leur propre ordre ; un TP n'a lieu qu'après les séances de cours dont il a
 besoin (colonne « Après »), parfois bien plus tard.
 
-Le polycopié compte trois parties : I. Gradient et méthode adjointe
-(chapitres 2 et 3) ; II. Conditions d'optimalité (chapitres 4 à 7) ;
-III. Méthodes numériques (chapitres 8 et 9, vus en TP).
+Le polycopié compte deux parties : I. Gradient et méthode adjointe
+(chapitres 2 et 3) ; II. Conditions d'optimalité (chapitres 4 à 7). Les
+méthodes numériques (Runge–Kutta, calcul des dérivées, méthodes de tir,
+méthodes directes), vues en TP, forment la seconde partie des Compléments.
 
 ### 2A
 
