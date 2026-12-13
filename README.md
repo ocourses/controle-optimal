@@ -13,9 +13,10 @@ sont réalisés en [Julia](https://julialang.org).
 Ce dépôt rassemble les ressources accessibles aux étudiants :
 
 - [supports de cours](cours/README.md) ;
-- [travaux dirigés](td/README.md).
+- [travaux dirigés](td/README.md) ;
+- [travaux pratiques](tp/README.md).
 
-Les travaux pratiques et les sujets d'examen seront ajoutés progressivement.
+Les sujets d'examen seront ajoutés progressivement.
 
 ## Organisation des séances
 
