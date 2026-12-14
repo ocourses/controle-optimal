@@ -75,6 +75,13 @@ méthodes directes), vues en TP, forment la seconde partie des Compléments.
 | 5 | lancement du projet | TP 3 (et 4) |
 | 6 | oral du projet | TP 5, quelques semaines plus tard |
 
+## Julia
+
+Les TP sont en [Julia](https://julialang.org). Pour son utilisation à l'N7,
+lire [« Utilisation de Julia à l'N7 »](https://gitlab.irit.fr/toc/etu-n7/documentation/-/wikis/Utilisation-de-Julia-à-l'N7)
+sur le wiki étudiant ; pour une machine personnelle, sa section
+[« Installation de Julia sur une machine personnelle »](https://gitlab.irit.fr/toc/etu-n7/documentation/-/wikis/Utilisation-de-Julia-à-l'N7#installation-de-julia-sur-une-machine-personnelle).
+
 ## Cloner et mettre à jour le dépôt
 
 Il est recommandé de cloner le dépôt plutôt que de télécharger les fichiers

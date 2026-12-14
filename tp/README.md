@@ -3,7 +3,10 @@
 
 Les travaux pratiques sont des notebooks [Julia](https://julialang.org), à
 ouvrir avec **Julia 1.12** (ou plus récent), dans VS Code (extension Julia)
-ou dans Jupyter.
+ou dans Jupyter. Pour installer et utiliser Julia, voir [« Utilisation de
+Julia à l'N7 »](https://gitlab.irit.fr/toc/etu-n7/documentation/-/wikis/Utilisation-de-Julia-à-l'N7)
+(machines de l'école) et sa section [« Installation de Julia sur une machine
+personnelle »](https://gitlab.irit.fr/toc/etu-n7/documentation/-/wikis/Utilisation-de-Julia-à-l'N7#installation-de-julia-sur-une-machine-personnelle).
 
 ## Avant la première séance
 
