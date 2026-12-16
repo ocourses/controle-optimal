@@ -22,9 +22,9 @@ partie des questions se traite sur papier, avant de coder.
 
 ## TP 1 — Méthode adjointe en temps discret
 
-Algorithme forward-backward, vérification d'un gradient (différences finies,
-nombres duaux), coût de la méthode adjointe, descente de gradient. Chapitres 2
-et 3 du polycopié.
+Algorithme forward-backward, coût de la méthode adjointe comparé au calcul
+direct, descente de gradient et système hamiltonien discret. Chapitres 2 et 3 du
+polycopié.
 
 - [Notebook du TP 1](methode-adjointe.ipynb)
 - [Fichier d'outils](methode-adjointe-outils.jl)
