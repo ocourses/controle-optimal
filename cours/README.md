@@ -10,6 +10,7 @@ Ce répertoire contient les supports du cours de contrôle optimal.
 - [Chapitre 3 — Méthode adjointe en temps discret et rétropropagation](slides/chapitre3.pdf)
 - [Chapitre 4 — Systèmes contrôlés](slides/chapitre4.pdf)
 - [Chapitre 5 — Méthode adjointe en temps continu](slides/chapitre5.pdf)
+- [Chapitre 6 — Principe du maximum faible](slides/chapitre6.pdf)
 
 Les transparents sont les versions de révision, sans pauses : les réponses des
 temps de manipulation et des questions éclair y restent visibles.
