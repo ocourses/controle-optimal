@@ -4,7 +4,6 @@
 # modifier. Le notebook donne le contrat de chaque fonction et un exemple
 # d'utilisation ; le code est ici pour les curieux.
 
-using DualNumbers
 using LinearAlgebra
 using Printf
 
@@ -124,6 +123,56 @@ function descente_gradient(J, ∇J, u0; pas = :fixe, α = 1.0, itmax = 50_000,
 end
 
 """
+    lagrangien_augmente(probleme_al, c, u0; σ, α, λ0 = zeros(2), tol = 1e-8,
+                        tol_descente = 1e-9, itmax = 100)
+
+Méthode du lagrangien augmenté pour minimiser le coût sous la contrainte terminale
+c(x_N) = 0, avec le paramètre de pénalité `σ` (noté μ dans le cours d'optimisation
+numérique). À chaque itération externe :
+
+1. minimiser en u, par `descente_gradient` (pas fixe `α`) avec `cout` et
+   `gradient_adjoint`, le coût du problème `probleme_al(σ, λ)`, dont le coût final
+   est λ · c(x) + σ/2 ‖c(x)‖², en repartant du u précédent ;
+2. mettre à jour le multiplicateur : λ ← λ + σ c(x_N).
+
+Les descentes internes s'arrêtent sur leur critère relatif, ou dès que la norme du
+gradient passe sous `tol_descente` : sans ce seuil absolu, une descente qui part d'un
+gradient déjà petit viserait une précision hors d'atteinte. La boucle externe s'arrête
+dès que ‖c(x_N)‖ ≤ `tol`, ou après `itmax` itérations externes.
+
+Utilise `passe_avant`, `cout` et `gradient_adjoint`, écrites dans le notebook.
+
+Renvoie un `NamedTuple` : `u` (dernier contrôle), `λ` (dernier multiplicateur),
+`normes_c` (‖c(x_N)‖ après chaque itération externe) et `iterations` (nombre total
+d'itérations de descente).
+
+# Exemple
+
+```julia
+r = lagrangien_augmente(probleme_metro_al, contrainte_metro, zeros(50); σ = 10.0, α = 0.06)
+r.λ, r.normes_c[end], r.iterations
+```
+"""
+function lagrangien_augmente(probleme_al, c, u0; σ, α, λ0 = zeros(2), tol = 1e-8,
+                             tol_descente = 1e-9, itmax = 100)
+    u, λ = copy(u0), copy(λ0)
+    normes_c = Float64[]
+    iterations = 0
+    for _ ∈ 1:itmax
+        P = probleme_al(σ, λ)
+        r = descente_gradient(v -> cout(P, v), v -> gradient_adjoint(P, v), u;
+                              α = α, tol_abs = tol_descente)
+        u = r.u
+        iterations += r.iterations
+        cN = c(passe_avant(P, u)[end])
+        λ = λ + σ * cN
+        push!(normes_c, norm(cN))
+        normes_c[end] ≤ tol && break
+    end
+    return (u = u, λ = λ, normes_c = normes_c, iterations = iterations)
+end
+
+"""
     vecteur_canonique(N, k)
 
 Le `k`-ième vecteur de la base canonique de ℝᴺ.
@@ -135,66 +184,3 @@ vecteur_canonique(3, 2)   # [0.0, 1.0, 0.0]
 ```
 """
 vecteur_canonique(N, k) = [j == k ? 1.0 : 0.0 for j ∈ 1:N]
-
-# ---------------------------------------------------------------------------
-# Gradient par le calcul direct
-# ---------------------------------------------------------------------------
-
-"""
-    gradient_direct(P, u)
-
-Gradient de Ĵ = `cout(P, ⋅)` en `u` par le **calcul direct** : pour chaque
-k = 1, …, N, une passe avant propage, en même temps que l'état, sa dérivée par
-rapport à `u[k]` ; on obtient ainsi la k-ième composante du gradient, exacte à
-l'arrondi près. Il faut donc N passes avant.
-
-Utilise `cout` (et donc `passe_avant`), écrites dans le notebook. Techniquement,
-la dérivée est propagée par des nombres duaux (paquet DualNumbers) : c'est le mode
-direct de la différentiation automatique.
-
-# Exemple
-
-```julia
-gradient_direct(probleme_metro(10.0), zeros(5))
-```
-"""
-function gradient_direct(P, u)
-    N = length(u)
-    return [dualpart(cout(P, Dual.(u, vecteur_canonique(N, k)))) for k ∈ 1:N]
-end
-
-# ---------------------------------------------------------------------------
-# Méthode de Newton
-# ---------------------------------------------------------------------------
-
-"""
-    newton(∇J, ∇²J, u0; itmax = 100, tol_abs = 1e-10, tol_rel = 1e-8)
-
-Méthode de Newton u ← u - ∇²J(u)⁻¹ ∇J(u), à partir de `u0` (qui n'est pas modifié),
-avec le critère d'arrêt de convergence de `descente_gradient` :
-‖∇J(u)‖ ≤ max(tol_rel ‖∇J(u0)‖, tol_abs) (`flag = 0`), ou `itmax` itérations
-(`flag = 3`).
-
-Renvoie le `NamedTuple` `(u, normes, flag, iterations)`, comme `descente_gradient`.
-
-# Exemple
-
-```julia
-r = newton(u -> [u[1], 10u[2]], u -> [1.0 0.0; 0.0 10.0], [1.0, 1.0])
-r.u, r.iterations
-```
-"""
-function newton(∇J, ∇²J, u0; itmax = 100, tol_abs = 1e-10, tol_rel = 1e-8)
-    u = copy(u0)
-    g = ∇J(u)
-    normes = [norm(g)]
-    iterations = 0
-    while normes[end] > max(tol_rel * normes[1], tol_abs) && iterations < itmax
-        iterations += 1
-        u = u - ∇²J(u) \ g
-        g = ∇J(u)
-        push!(normes, norm(g))
-    end
-    flag = normes[end] ≤ max(tol_rel * normes[1], tol_abs) ? 0 : 3
-    return (u = u, normes = normes, flag = flag, iterations = iterations)
-end
